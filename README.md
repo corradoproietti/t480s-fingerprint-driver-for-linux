@@ -89,7 +89,7 @@ sudo apt install -y build-essential cargo rustc pkg-config libusb-1.0-0-dev libf
 
 ```bash
 cargo build --release
-sudo install -D -m 0644 target/release/libt480s_fingerprint_v2.so \
+sudo install -D -m 0644 target/release/libfprint_2_tod1_synaptics009a.so \
     /usr/lib/x86_64-linux-gnu/libfprint-2/tod-1/libfprint-2-tod1-synaptics009a.so
 sudo systemctl restart fprintd
 ```

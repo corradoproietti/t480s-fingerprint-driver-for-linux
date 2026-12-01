@@ -1,5 +1,5 @@
 [package]
-name = "t480s_fingerprint_v2"
+name = "fprint_2_tod1_synaptics009a"
 version = "0.1.0"
 edition = "2024"
 authors = ["Corrado Proietti"]
@@ -12,7 +12,7 @@ keywords = ["fingerprint", "libfprint", "fprintd", "thinkpad", "synaptics"]
 categories = ["hardware-support", "os::linux-apis"]
 
 [lib]
-name = "t480s_fingerprint_v2"
+name = "fprint_2_tod1_synaptics009a"
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
