@@ -821,8 +821,12 @@ fn connect_and_initialize_session(
         }
         let mut first_session = SensorSession::new(transport);
         if let Err(e) = first_session.initialize_metallica() {
-            drv_warn!("Initial sensor handshake failed ({e}); resetting USB port and retrying...");
-            let _ = first_session.transport.reset_device();
+            drv_warn!("Initial sensor handshake failed ({e}); reopening USB interface and retrying...");
+            // Avoid `libusb_reset_device()` here: on some AMD Raven xHCI controllers with an
+            // internal Genesys Logic USB hub (e.g. ThinkPad A485/T480), a USB port reset on
+            // 06cb:009a can reset/disconnect the entire upstream hub, taking camera, Bluetooth
+            // and the fingerprint reader offline until a full power cycle. Dropping the libusb
+            // handle and reopening the interface is sufficient to recover the sensor handshake.
             // Explicitly drop `first_session` so USB interface 0 is released before reopening
             drop(first_session);
             std::thread::sleep(std::time::Duration::from_millis(600));
