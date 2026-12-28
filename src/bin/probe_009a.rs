@@ -1,4 +1,4 @@
-use t480s_fingerprint_v2::{SensorSession, SynapticsUsbTransport};
+use fprint_2_tod1_synaptics009a::{SensorSession, SynapticsUsbTransport};
 
 fn main() {
     println!("=== Synaptics Metallica MIS (06cb:009a) Hardware Probe ===");
